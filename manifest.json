@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Mixpanel JSON Sniffer",
+  "version": "1.0",
+  "description": "Capture and view Mixpanel API JSON responses",
+  "permissions": ["scripting", "activeTab", "tabs"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+    
+   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
